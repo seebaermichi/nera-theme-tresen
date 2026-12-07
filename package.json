@@ -44,15 +44,15 @@
     },
     "peerDependencies": {
         "@nera-static/plugin-contact-form": "^2.0.0",
-        "@nera-static/plugin-images": "^1.0.2",
-        "@nera-static/plugin-navigation": "^3.1.0",
+        "@nera-static/plugin-images": "^1.1.0",
+        "@nera-static/plugin-navigation": "^3.2.0",
         "@nera-static/plugin-social-media-links": "^3.0.0"
     },
     "devDependencies": {
         "@nera-static/nera": "^1.33.0",
         "@nera-static/plugin-contact-form": "^2.0.0",
-        "@nera-static/plugin-images": "^1.0.2",
-        "@nera-static/plugin-navigation": "^3.1.0",
+        "@nera-static/plugin-images": "^1.1.0",
+        "@nera-static/plugin-navigation": "^3.2.0",
         "@nera-static/plugin-one-page": "^3.1.0",
         "@nera-static/plugin-social-media-links": "^3.0.0",
         "@nera-static/plugin-stacks": "^2.5.0",
