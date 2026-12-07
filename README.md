@@ -387,7 +387,7 @@ The theme guarantees its own markup. Your content and the plugin output are your
 
 - Skip link first, one `<main id="main">`, one `<h1>`, no skipped heading level, every theme `<nav>` labelled, `<html lang>` always set, a zoomable viewport, no `target="_blank"`.
 - `:focus-visible` gets a 3px outline in the `focus` colour, in the `bg` colour on the green board and the green footer. No animation, no smooth scrolling; the few transitions run only for visitors without a reduced-motion preference.
-- The default colour pairs of text reach at least 4.5:1: `text` on `bg` 10.4 and on `surface` 8.7, `muted` 5.7 and 4.8, `accent` 6.5 and 5.4, `accent_text` on `accent` 7.8, `focus` on `bg` 6.3; on the green board and footer `bg` on `text` 10.4.
+- The default colour pairs of text reach at least 4.5:1: `text` on `bg` 10.4 and on `surface` 8.7, `muted` 5.7 and 4.8, `accent` 6.5 and 5.4, `accent_text` on `accent` 7.8, `focus` on `bg` 6.3; on the green board and footer `bg` on `text` 10.4. The border of a contact-form field is drawn in `muted`, 6.6:1 on the field, so the control's edge passes WCAG 1.4.11 (3:1); the other hairlines use `border` and are decoration.
 - No JavaScript, no cookies or device storage, no request to another host: the fonts come from your own site. Narrow screens are handled by CSS alone: the header navigation scrolls sideways, the grids and the footer columns stack.
 
 ## Versioning

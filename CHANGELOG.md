@@ -2,6 +2,12 @@
 
 All notable changes to `@nera-static/theme-tresen` are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and the theme follows [semantic versioning](https://semver.org/) over its contract (see the README).
 
+## [1.0.1] - 2026-12-07
+
+### Fixed
+
+-   README: "Accessibility and privacy" names the contrast of the contact-form field border (`muted`, 6.6:1 on the field, WCAG 1.4.11), which 1.0.0's README left out. No change to views, styles or tokens.
+
 ## [1.0.0] - 2026-12-07
 
 ### Added
