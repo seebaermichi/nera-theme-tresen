@@ -1,7 +1,12 @@
 ---
 layout: pages/default.pug
+lang: en
+slug: imprint
 title: Imprint
-description: Who runs the fixture site of @nera-static/theme-tresen.
+description: Legal information according to § 5 DDG.
+robots: noindex,follow
 ---
 
-The fixture site of the theme's tests. A real site names its operator here.
+## Information according to § 5 DDG
+
+Café Lotte, Weserstraße 41, 12045 Berlin, Germany. This is a sample page of the theme's test site.

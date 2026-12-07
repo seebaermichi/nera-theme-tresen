@@ -1,0 +1,40 @@
+# Every text is a t() key (translated in config/app.yaml), so one field list
+# serves both languages. The form opens the visitor's mail client through the
+# client script plugin-contact-form ships to /_nera/.
+recipient: hallo@example.org
+subject: Message from the website
+submit_label: Send message
+error_required: Please fill in all required fields.
+error_email: Please enter a valid email address.
+checkbox_checked_label: 'Yes'
+checkbox_unchecked_label: 'No'
+intro_text: contact_intro
+consent_text: contact_consent
+fields:
+    - name: name
+      label: Your name
+      type: text
+      required: true
+    - name: email
+      label: Your email
+      type: email
+      required: true
+    - name: guests
+      label: How many are you?
+      type: text
+      required: false
+    - name: reply_by
+      label: Reply by
+      type: radio
+      required: true
+      options:
+          - { value: email, label: Email }
+          - { value: phone, label: Phone }
+    - name: message
+      label: Message
+      type: textarea
+      required: true
+    - name: privacy
+      label: I have read the privacy notice
+      type: checkbox
+      required: true

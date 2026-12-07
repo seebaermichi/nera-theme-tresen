@@ -1,0 +1,10 @@
+//- Seam override (ROADMAP-themes §S19.3): the stack group `home` of
+//- @nera-static/plugin-stacks in the page's language, ordered by stack_order.
+- const stacks = (app.stackGroupsByLang && app.stackGroupsByLang.home && app.stackGroupsByLang.home[pageLang({ meta })]) || []
+if stacks.length
+    .stack-group
+        each stack in stacks
+            article.stack-group__item
+                .stack-group__body!= stack.content
+                if stack.meta.title
+                    p.stack-group__title= stack.meta.title

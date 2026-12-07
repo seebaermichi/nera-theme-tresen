@@ -33,5 +33,14 @@ jobs:
             - name: Run linter
               run: npm run lint
 
+            # plugin-images' variants of the photographs: a minute
+            # and a half cold, about a second warm.
+            - name: Cache the fixture's image variants
+              uses: actions/cache@v6
+              with:
+                  path: test/site/.nera-cache
+                  key: nera-cache-${{ hashFiles('test/site/theme/assets/**', 'test/site/pages/**', 'test/site/config/images.yaml', 'package-lock.json') }}
+                  restore-keys: nera-cache-
+
             - name: Run tests
               run: npx vitest run

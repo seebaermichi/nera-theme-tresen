@@ -1,0 +1,40 @@
+# Every rule of `nera check` on, the opt-in ones included (ROADMAP-themes §S7),
+# and promoted to error so a finding fails the check.
+rules:
+    a11y-html-lang: error
+    a11y-title: error
+    a11y-h1: error
+    a11y-heading-skip: error
+    a11y-img-alt: error
+    a11y-form-label: error
+    a11y-link-name: error
+    a11y-main: error
+    a11y-skip-link: error
+    a11y-nav-name: error
+    a11y-duplicate-id: error
+    a11y-viewport-zoom: error
+    a11y-link-lang: error
+    a11y-target-blank: error
+    a11y-reduced-motion: error
+    privacy-third-party: error
+    privacy-insecure: error
+    privacy-storage: error
+    privacy-consent-leak: error
+    legal-imprint-link: error
+    legal-privacy-link: error
+    legal-outdated-law: error
+    seo-jsonld: error
+legal:
+    imprint:
+        en: /imprint.html
+        de: /de/impressum.html
+    privacy:
+        en: /privacy.html
+        de: /de/datenschutz.html
+# The one-page sources (plugin-one-page, pages/home/ and pages/de/home/) have
+# no layout on purpose: they are merged into the home pages, not rendered on
+# their own. Stack pages (`type: stack`) need no entry.
+ignore:
+    layout-missing:
+        - pages/home
+        - pages/*/home

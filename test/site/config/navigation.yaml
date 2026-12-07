@@ -1,0 +1,20 @@
+# Default class names (nav, nav__link, …) kept: the theme styles them (§S3.5).
+elements:
+    main_en:
+        - href: /index.html
+          name: Home
+        - href: /menu/index.html
+          name: Menu
+        - href: /room.html
+          name: The room
+        - href: /contact.html
+          name: Find us
+    main_de:
+        - href: /de/index.html
+          name: Start
+        - href: /de/karte/index.html
+          name: Karte
+        - href: /de/raum.html
+          name: Der Raum
+        - href: /de/kontakt.html
+          name: Anfahrt

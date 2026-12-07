@@ -1,6 +1,71 @@
-# The fixture site the tests build: the theme from this repo, by path.
+# The acceptance site of @nera-static/theme-tresen (ROADMAP-themes §S7,
+# §S22): the Tresen sample site of design/business-themes/fixture/mk.mjs,
+# a café, in English and German, the theme used by local path.
 lang: en
-name: Fixture
+name: Café Lotte
 origin: https://example.org
 robots: index,follow
 theme: ../..
+
+# The business's facts (§S3.1), read by the address, the opening hours and
+# the footer. `email` is left out, as the starter does: the contact form
+# takes its place.
+business:
+    street: Weserstraße 41
+    postal_code: '12045'
+    city: Berlin
+    country: Germany
+    phone: '+49 30 1234567'
+    hours:
+        - days: Tue–Fri
+          opens: '08:00'
+          closes: '18:00'
+        - days: Sat–Sun
+          opens: '09:00'
+          closes: '18:00'
+        - days: Mon
+          closed: true
+    hours_note: Kitchen until 3 pm.
+
+translations:
+    en:
+        language_name: English
+        # plugin-contact-form's intro and consent: keys rather than text,
+        # because the consent links the privacy page of each language
+        contact_intro: For tables of six or more, or a cake to order. We answer by the evening.
+        contact_consent: Sending opens your own email program; nothing is sent by this website. See our <a href="/privacy.html">privacy notice</a>.
+    de:
+        language_name: Deutsch
+        # theme keys (§S2.6, §S3.3)
+        Skip to content: Zum Inhalt springen
+        Main navigation: Hauptnavigation
+        Language: Sprache
+        Legal: Rechtliches
+        Opening hours: Öffnungszeiten
+        Closed: Geschlossen
+        Contact details: Kontakt
+        Phone: Telefon
+        Email: E-Mail
+        # footer_links labels (config/theme.yaml)
+        Imprint: Impressum
+        Privacy: Datenschutz
+        # opening hours: days and note of app.business.hours
+        Tue–Fri: Di–Fr
+        Sat–Sun: Sa–So
+        Mon: Mo
+        Kitchen until 3 pm.: Küche bis 15 Uhr.
+        # plugin-contact-form (config/contact-form.yaml)
+        Message from the website: Nachricht über die Website
+        Send message: Nachricht senden
+        Please fill in all required fields.: Bitte füllen Sie alle Pflichtfelder aus.
+        Please enter a valid email address.: Bitte geben Sie eine gültige E-Mail-Adresse an.
+        'Yes': Ja
+        'No': Nein
+        Your name: Ihr Name
+        Your email: Ihre E-Mail-Adresse
+        How many are you?: Wie viele sind Sie?
+        Reply by: Antwort per
+        Message: Nachricht
+        I have read the privacy notice: Ich habe die Datenschutzerklärung gelesen
+        contact_intro: Für Tische ab sechs Personen oder einen Kuchen auf Bestellung. Wir antworten bis zum Abend.
+        contact_consent: Beim Senden öffnet sich Ihr eigenes E-Mail-Programm; diese Website sendet nichts. Mehr dazu in der <a href="/de/datenschutz.html">Datenschutzerklärung</a>.

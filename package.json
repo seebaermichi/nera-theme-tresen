@@ -74,5 +74,14 @@
         "@nera-static/plugin-social-media-links": {
             "optional": true
         }
+    },
+    "nera-stan": {
+        "ignores": [
+            "test/site/theme/views/vendor/"
+        ],
+        "variants": {
+            ".github/workflows/test.yml": "image-cache",
+            ".github/workflows/publish.yml": "image-cache"
+        }
     }
 }

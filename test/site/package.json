@@ -2,6 +2,14 @@
     "name": "nera-theme-tresen-fixture",
     "version": "1.0.0",
     "private": true,
-    "description": "The fixture site the tests of @nera-static/theme-tresen build. List a plugin the theme styles here so core discovers it, and install it as a devDependency of the repo.",
-    "type": "module"
+    "type": "module",
+    "description": "The acceptance site of @nera-static/theme-tresen (ROADMAP-themes §S7, §S22). The plugins (the theme's peers plus plugin-stacks and plugin-one-page, which the fixture alone uses) are listed here only so core discovers them; they are installed as devDependencies of the repo root.",
+    "dependencies": {
+        "@nera-static/plugin-contact-form": "^2.0.0",
+        "@nera-static/plugin-images": "^1.0.2",
+        "@nera-static/plugin-navigation": "^3.1.0",
+        "@nera-static/plugin-one-page": "^3.1.0",
+        "@nera-static/plugin-social-media-links": "^3.0.0",
+        "@nera-static/plugin-stacks": "^2.5.0"
+    }
 }
