@@ -1,0 +1,9 @@
+//- The key facts of meta.facts, a list of { label, value }: the first
+//- four entries with both set, as a dl. Renders nothing when no entry is
+//- left. The site writes the labels, so there is no t().
+if neraTheme.facts().length
+    dl.facts
+        each fact in neraTheme.facts()
+            .facts__item
+                dt.facts__label= fact.label
+                dd.facts__value= fact.value

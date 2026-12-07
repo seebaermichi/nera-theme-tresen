@@ -1,0 +1,13 @@
+//- Seam: after the cards of pages/home.pug. In scope: app, meta. Empty in
+//- the theme. A site with @nera-static/plugin-stacks overrides it with its
+//- stack group, e.g. `home`:
+//-     if app.stackGroups && app.stackGroups.home && app.stackGroups.home.length
+//-         .stack-group
+//-             each stack in app.stackGroups.home
+//-                 article.stack-group__item
+//-                     .stack-group__body!= stack.content
+//-                     if stack.meta.title
+//-                         p.stack-group__title= stack.meta.title
+//- The title is a p, not a heading, so the page's heading order does not
+//- depend on the group. A multilingual site reads
+//- app.stackGroupsByLang.home[pageLang({ meta })] instead.

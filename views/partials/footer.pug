@@ -1,5 +1,21 @@
-//- The site footer: the footer-extra seam, then the copyright line.
+//- The site footer: three columns — the business
+//- name and address; the opening hours (unless footer.show_hours is false);
+//- the footer-extra seam — then the legal links of `footer_links` and the
+//- copyright line. A column with nothing to show stays an empty div.
 footer.site-footer
     .site-footer__inner
-        include footer-extra.pug
+        .site-footer__cols
+            .site-footer__col
+                h2.site-footer__heading= neraTheme.businessName()
+                include address.pug
+            .site-footer__col
+                if neraTheme.showFooterHours() && neraTheme.hours().length
+                    h2.site-footer__heading= t('Opening hours')
+                    include opening-hours.pug
+            .site-footer__col
+                include footer-extra.pug
+        if neraTheme.footerLinks(pageLang({ meta })).length
+            nav.site-footer__legal(aria-label=t('Legal'))
+                each link in neraTheme.footerLinks(pageLang({ meta }))
+                    a(href=link.href)= t(link.label)
         p.site-footer__copy © #{new Date().getFullYear()} #{app.name}

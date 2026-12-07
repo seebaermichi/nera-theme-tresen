@@ -1,0 +1,15 @@
+//- The business's address from app.business: one line per set
+//- field, then phone (a tel: link without spaces) and email (a mailto: link).
+//- Renders nothing when app.business has none of them.
+if neraTheme.hasAddress()
+    address.address
+        each line in neraTheme.addressLines()
+            span.address__line= line
+        if neraTheme.phone()
+            span.address__line
+                | #{t('Phone')}: 
+                a.address__link(href=neraTheme.phoneHref())= neraTheme.phone()
+        if neraTheme.email()
+            span.address__line
+                | #{t('Email')}: 
+                a.address__link(href='mailto:' + neraTheme.email())= neraTheme.email()

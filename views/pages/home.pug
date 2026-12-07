@@ -1,0 +1,36 @@
+//- The front page: the hero, which holds the page's <h1>,
+//- then the facts (meta.facts), body, cards (meta.cards), the stack-group
+//- seam and, with meta.show_hours, div.visit: one column each for the
+//- address and the opening hours under their h2, left out without its data.
+extends ../layouts/layout.pug
+
+block main
+    section.hero
+        .hero__inner
+            h1.hero__title= (meta.hero && meta.hero.title) || meta.title || app.name
+            if meta.hero && meta.hero.text
+                p.hero__text= meta.hero.text
+            if neraTheme.heroActions().length
+                p.hero__actions
+                    each action in neraTheme.heroActions()
+                        if action.secondary
+                            a.button.button--secondary(href=action.href)= action.label
+                        else
+                            a.button(href=action.href)= action.label
+            .hero__media
+                include ../partials/hero-media.pug
+    include ../partials/facts.pug
+    .page__body
+        != content
+    include ../partials/cards.pug
+    include ../partials/stack-group.pug
+    if meta.show_hours && (neraTheme.hasAddress() || neraTheme.hours().length)
+        .visit
+            if neraTheme.hasAddress()
+                .visit__col
+                    h2= t('Contact details')
+                    include ../partials/address.pug
+            if neraTheme.hours().length
+                .visit__col
+                    h2= t('Opening hours')
+                    include ../partials/opening-hours.pug
