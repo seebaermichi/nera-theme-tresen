@@ -212,10 +212,10 @@ tokens:
         bg: '#f6e8e1'          # blush: the page, the hero's arch
         surface: '#ecd2c7'     # the card arches, the arch of a hero without a picture
         text: '#163a30'        # bottle green: body text, the green board, the footer's ground
-        muted: '#476056'       # leads, fact labels, card text, captions
+        muted: '#476056'       # leads, fact labels, card text, captions, field borders
         accent: '#96284a'      # raspberry: links, buttons, the numbers of an ordered list
         accent_text: '#fff'    # text on accent (buttons)
-        border: '#d6b3a5'      # the dotted rules of tables, the rules of the facts, field borders
+        border: '#d6b3a5'      # the dotted rules of tables, the rules of the facts
         focus: '#1d4fb0'       # the :focus-visible outline
     font:
         body: "'Karla Variable', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif"

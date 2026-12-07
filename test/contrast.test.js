@@ -2,6 +2,9 @@
 // config/theme.yaml, each reach 4.5:1 (WCAG 2.2 relative luminance) and
 // match the ratios recorded there. The last two pairs are the dark bands
 // (the green stack board and footer), which print bg and surface on text.
+// The contact field's edge, muted on the field, reaches the 3:1 a control
+// boundary needs (WCAG 1.4.11).
+import fs from 'node:fs'
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { contrast, loadYaml } from '@nera-static/test-utils'
@@ -28,7 +31,15 @@ const RECORDED = {
     'surface/text': 8.69,
 }
 
+// The contact field's own ground, set in theme.css rather than a token.
+const FIELD = /--tresen-field:\s*(#[0-9a-f]{6});/i.exec(fs.readFileSync(path.join(ROOT, 'assets', 'css', 'theme.css'), 'utf-8'))?.[1]
+
 describe('Contrast', () => {
+    it('draws the contact field edge (muted on the field) at 3:1 or more (WCAG 1.4.11)', () => {
+        expect(FIELD).toBe('#fffaf7')
+        expect(contrast(color.muted, FIELD)).toBeGreaterThanOrEqual(3)
+    })
+
     for (const [pair, recorded] of Object.entries(RECORDED)) {
         const [fg, bg] = pair.split('/')
 

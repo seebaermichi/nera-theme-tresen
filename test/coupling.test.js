@@ -88,6 +88,19 @@ describe('Focus', () => {
     })
 })
 
+describe('Contact form', () => {
+    it('draws the field edge in muted, not border (its 3:1 is checked in contrast.test.js)', () => {
+        const input = ruleOf('.contact-form__input')
+        expect(input).toMatch(/border:\s*1px solid var\(--tresen-muted\);/)
+        expect(input).toMatch(/background:\s*var\(--tresen-field\);/)
+    })
+
+    it('keeps the error edge in the focus token, after the plain field so it wins', () => {
+        expect(ruleOf('.contact-form__input--error')).toMatch(/border-color:\s*var\(--tresen-focus\);/)
+        expect(css.indexOf('\n.contact-form__input--error {')).toBeGreaterThan(css.indexOf('\n.contact-form__input {'))
+    })
+})
+
 describe('Custom properties', () => {
     it('declares only --tresen-* properties (the --theme-* tokens come from the page)', () => {
         const declared = [...css.matchAll(/(?:^|[\s;{])(--[\w-]+)\s*:/g)].map((m) => m[1])
