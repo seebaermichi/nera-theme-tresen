@@ -57,7 +57,7 @@ describe('Without plugins (validate and check)', () => {
     })
 
     // theme.css hides an unfilled seam with `:empty`, which whitespace defeats
-    it('leaves every unfilled seam wrapper literally empty, for theme.css to hide', () => {
+    it('leaves every unfilled seam wrapper literally empty, so theme.css hides it', () => {
         const wrappers = {
             'index.html': ['hero__media', 'site-footer__col'],
             'contact.html': ['contact__form'],
@@ -67,5 +67,9 @@ describe('Without plugins (validate and check)', () => {
             const html = page(build.public, file)
             for (const name of classes) expect(html, `${file} ${name}`).toContain(`<div class="${name}"></div>`)
         }
+        expect(themeCss).toMatch(new RegExp(
+            /\.hero__media:empty[\s\S]*\.card__media:empty[\s\S]*/.source +
+            /\.contact__form:empty[\s\S]*\.site-footer__col:empty/.source,
+        ))
     })
 })

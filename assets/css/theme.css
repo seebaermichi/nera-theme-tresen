@@ -1,5 +1,52 @@
-/* @nera-static/theme-tresen: the one stylesheet. Every --theme-* token is read once,
-   with the default of config/theme.yaml as its fallback, into a --tresen-* alias. */
+/*
+ * @nera-static/theme-tresen — "Tresen".
+ *
+ * A café counter: picture first, the name on an arch rising into the
+ * photograph, bottle green on blush, a raspberry accent, everything
+ * centred. Bodoni Moda italics for headings, Karla for text. Every token
+ * is read once as var(--theme-…, <default>) into a --tresen-* alias, so the
+ * page is styled even without the inline token style element. Selectors
+ * use the theme's public classes and the plugin classes its README lists
+ * only; contact-form__decoy and contact-form__recipient are never styled,
+ * they must stay hidden.
+ *
+ * No animation, no smooth scrolling; transitions only for visitors who have
+ * not asked for reduced motion. The url()s are the shipped fonts, relative
+ * to this file, so they survive base_path.
+ */
+
+/* --- Fonts: Bodoni Moda (@fontsource-variable/bodoni-moda 5.3.0, latin, opsz)
+   and Karla (@fontsource-variable/karla 5.3.0, latin, wght); OFL,
+   ../fonts/tresen/LICENSE-bodoni-moda.txt and LICENSE-karla.txt --- */
+
+@font-face {
+    font-family: 'Bodoni Moda Variable';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 400 900;
+    src: url('../fonts/tresen/bodoni-moda-latin-opsz-normal.woff2') format('woff2-variations');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: 'Bodoni Moda Variable';
+    font-style: italic;
+    font-display: swap;
+    font-weight: 400 900;
+    src: url('../fonts/tresen/bodoni-moda-latin-opsz-italic.woff2') format('woff2-variations');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: 'Karla Variable';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 200 800;
+    src: url('../fonts/tresen/karla-latin-wght-normal.woff2') format('woff2-variations');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* --- Tokens --------------------------------------------------------------- */
 
 :root {
     --tresen-bg: var(--theme-color-bg, #f6e8e1);
@@ -17,7 +64,16 @@
     --tresen-width: var(--theme-size-width, 68rem);
     --tresen-radius: var(--theme-size-radius, 999px);
     --tresen-space: var(--theme-size-space, 1.5rem);
+    --tresen-gutter: clamp(1.25rem, 4vw, 3rem);
+
+    /* the arch: round on top, a small radius at the foot */
+    --tresen-arch: 999px 999px 0.75rem 0.75rem;
+
+    /* form fields: a lighter blush than bg */
+    --tresen-field: #fffaf7;
 }
+
+/* --- Base ----------------------------------------------------------------- */
 
 *,
 *::before,
@@ -27,6 +83,8 @@
 
 html {
     font-size: var(--theme-size-base, 1.0625rem);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
 }
 
 body {
@@ -37,69 +95,843 @@ body {
     line-height: 1.6;
 }
 
-h1,
-h2,
-h3 {
-    font-family: var(--tresen-font-heading);
-    font-style: italic;
-    font-weight: 500;
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
 }
 
 a {
     color: var(--tresen-accent);
+    text-underline-offset: 0.18em;
+}
+
+h1,
+h2,
+h3 {
+    margin: 0;
+    font-family: var(--tresen-font-heading);
+    font-style: italic;
+    font-weight: 500;
+    line-height: 1.1;
+    text-wrap: balance;
+}
+
+h2 {
+    font-size: clamp(2rem, 3.6vw, 2.8rem);
+}
+
+p,
+ul,
+ol,
+dl,
+blockquote,
+figure,
+table,
+address {
+    margin: 0;
+}
+
+address {
+    font-style: normal;
+}
+
+code,
+kbd,
+pre,
+samp {
+    font-family: var(--tresen-font-mono);
 }
 
 :focus-visible {
     outline: 3px solid var(--tresen-focus);
-    outline-offset: 2px;
-}
-
-code,
-pre {
-    font-family: var(--tresen-font-mono);
+    outline-offset: 3px;
 }
 
 .skip-link {
     position: absolute;
-    left: -9999px;
-    padding: 0.5rem 1rem;
-    background: var(--tresen-accent);
-    color: var(--tresen-accent-text);
-    border-radius: var(--tresen-radius);
+    top: 0;
+    left: -999rem;
+    z-index: 10;
+    padding: 0.6rem 1rem;
+    background: var(--tresen-text);
+    color: var(--tresen-bg);
 }
 
 .skip-link:focus {
-    position: static;
+    left: 0;
 }
+
+/* An unfilled seam renders an empty wrapper; it takes no room. */
+.hero__media:empty,
+.card__media:empty,
+.contact__form:empty,
+.site-footer__col:empty {
+    display: none;
+}
+
+/* --- Shell: the name centred over the menu --------------------------------- */
 
 .site-header__inner,
-.site-main,
-.site-footer__inner {
-    max-width: var(--tresen-width);
-    margin: 0 auto;
-    padding: var(--tresen-space) 1rem;
-}
-
+.site-footer__inner,
 .site-main > * {
-    max-width: var(--tresen-measure);
+    max-width: var(--tresen-width);
     margin-inline: auto;
+    padding-inline: var(--tresen-gutter);
 }
 
 .site-header__inner {
     display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
-    align-items: baseline;
-    justify-content: space-between;
-    border-bottom: 1px solid var(--tresen-border);
+    flex-flow: column wrap;
+    align-items: center;
+    gap: 0.4rem;
+    padding-block: 1.5rem 1rem;
 }
 
 .site-header__brand {
-    font-weight: 700;
+    margin: 0;
+    color: inherit;
+    font-family: var(--tresen-font-heading);
+    font-size: 2.3rem;
+    font-style: italic;
+    font-weight: 500;
     text-decoration: none;
 }
 
-.site-footer {
+.site-header__nav {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.site-header__nav .nav--list {
+    display: flex;
+    gap: 2rem;
+    padding: 0.25rem 0;
+    list-style: none;
+    white-space: nowrap;
+}
+
+.site-header__nav .nav__link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.site-header__nav .nav__link:hover,
+.site-header__nav .nav__link--active,
+.site-header__nav .nav__link--active-path {
+    color: var(--tresen-accent);
+}
+
+.lang-switch__list {
+    display: flex;
+    gap: 0.75rem;
+    padding: 0;
+    list-style: none;
+}
+
+.site-main {
+    display: block;
+    padding-bottom: calc(var(--tresen-space) * 4);
+}
+
+/* --- Hero: the room first, the name on an arch rising into it -------------- */
+
+.site-main > .hero {
+    max-width: none;
+    padding: 0;
+}
+
+/* One column always: the picture is moved above the headline. */
+.hero__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    text-align: center;
+}
+
+.hero__media {
+    order: -1;
+    width: 100%;
+}
+
+.hero__image {
+    width: 100%;
+    height: clamp(20rem, 62vh, 38rem);
+    object-fit: cover;
+}
+
+.hero__title {
+    position: relative;
+    width: min(46rem, 100% - 2 * var(--tresen-gutter));
+    margin-top: -7rem;
+    padding: 5rem 3rem 0;
+    border-radius: 23rem 23rem 0 0 / 9rem 9rem 0 0;
+    background: var(--tresen-bg);
+    font-size: clamp(2.4rem, 5.4vw, 4.2rem);
+    line-height: 1.05;
+}
+
+/* Without a picture the arch stands on surface, so it still reads on the
+   blush page (D3); it keeps its top padding and rises from the header. */
+.hero__inner:has(> .hero__media:empty) .hero__title {
+    margin-top: calc(var(--tresen-space) * 2);
+    padding-bottom: 1.5rem;
     background: var(--tresen-surface);
+}
+
+.hero__text {
+    max-width: 30rem;
+    margin-top: 1.25rem;
+    padding-inline: var(--tresen-gutter);
+    font-size: 1.2rem;
+}
+
+.hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+    padding-inline: var(--tresen-gutter);
+}
+
+/* --- Buttons --------------------------------------------------------------- */
+
+.button,
+.contact-form__submit {
+    display: inline-block;
+    padding: 0.8rem 1.4rem;
+    border: 2px solid var(--tresen-accent);
+    border-radius: var(--tresen-radius);
+    background: var(--tresen-accent);
+    color: var(--tresen-accent-text);
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.button--secondary {
+    background: transparent;
+    color: var(--tresen-accent);
+}
+
+/* --- Facts: a ruled row ----------------------------------------------------- */
+
+.site-main > .facts {
+    margin-top: calc(var(--tresen-space) * 3);
+}
+
+.facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    max-width: 60rem;
+    padding-block: 1.25rem;
+    border-block: 1px solid var(--tresen-border);
+    text-align: center;
+}
+
+.facts__item {
+    padding-inline: 1rem;
+    border-left: 1px solid var(--tresen-border);
+}
+
+.facts__item:first-child {
+    border-left: 0;
+}
+
+.facts__label {
     color: var(--tresen-muted);
+    font-size: 0.9rem;
+}
+
+.facts__value {
+    margin: 0.15rem 0 0;
+    font-family: var(--tresen-font-heading);
+    font-size: 1.35rem;
+    font-style: italic;
+    line-height: 1.25;
+}
+
+.page__header + .facts {
+    margin-bottom: calc(var(--tresen-space) * 2);
+}
+
+/* --- Page header and running text ------------------------------------------- */
+
+.site-main > .page__body,
+.site-main > .cards__title,
+.site-main > .visit {
+    margin-top: calc(var(--tresen-space) * 3.5);
+}
+
+.page__header {
+    padding-block: calc(var(--tresen-space) * 3) calc(var(--tresen-space) * 2);
+    text-align: center;
+}
+
+.page__title {
+    font-size: clamp(2.8rem, 6vw, 4.6rem);
+}
+
+.page__lead {
+    max-width: var(--tresen-measure);
+    margin: 1rem auto 0;
+    color: var(--tresen-muted);
+    font-size: 1.2rem;
+}
+
+.page__body > * + * {
+    margin-top: var(--tresen-space);
+}
+
+.page__body > :where(p, h2, h3, ul, ol, blockquote, table, section) {
+    max-width: var(--tresen-measure);
+}
+
+.page__body:not(.gallery) > :where(p, h2, h3, ul, ol, blockquote, table, section, figure) {
+    margin-inline: auto;
+}
+
+.page__body:not(.gallery) > figure {
+    max-width: 48rem;
+}
+
+.page__body h2 {
+    margin-top: calc(var(--tresen-space) * 2.5);
+    text-align: center;
+}
+
+.page__body img {
+    border-radius: 0.75rem;
+}
+
+.page__body ul {
+    padding-left: 1.2rem;
+}
+
+.page__body li + li {
+    margin-top: 0.5rem;
+}
+
+/* A real sequence gets its numbers: each step under a Bodoni numeral. */
+.page__body ol {
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+}
+
+.page__body ol > li {
+    position: relative;
+    padding-left: 3rem;
+    counter-increment: step;
+}
+
+.page__body ol > li::before {
+    content: counter(step);
+    position: absolute;
+    top: -0.1rem;
+    left: 0;
+    color: var(--tresen-accent);
+    font-family: var(--tresen-font-heading);
+    font-size: 1.9rem;
+    font-style: italic;
+    line-height: 1;
+}
+
+.page__body blockquote {
+    color: var(--tresen-muted);
+    font-family: var(--tresen-font-heading);
+    font-size: 1.3rem;
+    font-style: italic;
+    text-align: center;
+}
+
+/* Tables read as a menu card: dotted rules, the price kept on one line. */
+.page__body table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+}
+
+.page__body :where(th, td) {
+    padding: 0.85rem 1rem 0.85rem 0;
+    border-bottom: 2px dotted var(--tresen-border);
+    text-align: left;
+    vertical-align: top;
+}
+
+.page__body :where(th, td):last-child {
+    padding-right: 0;
+}
+
+.page__body td:last-child {
+    white-space: nowrap;
+}
+
+.page__body td strong {
+    font-family: var(--tresen-font-heading);
+    font-size: 1.15rem;
+    font-style: italic;
+    font-weight: 600;
+}
+
+/* A Markdown table needs a header row; an empty one (`| | |`) is hidden. */
+.page__body thead:not(:has(th:not(:empty))) {
+    display: none;
+}
+
+/* plugin-one-page appends each source as a bare section (§S19.5); Markdown
+   writes no section, so only those are reached. A double-ruled box. */
+.page__body > section {
+    margin-top: calc(var(--tresen-space) * 3);
+    padding: 2rem 2rem 1.5rem;
+    border: 1px solid var(--tresen-text);
+    border-radius: 0.5rem;
+    outline: 1px solid var(--tresen-text);
+    outline-offset: 5px;
+}
+
+.page__body > section > * + * {
+    margin-top: var(--tresen-space);
+}
+
+/* The section opens with its empty anchor; the heading after it sits flush. */
+.page__body > section > :first-child,
+.page__body > section > a:empty:first-child + * {
+    margin-top: 0;
+}
+
+.page__body > section > :last-child {
+    margin-bottom: 0;
+}
+
+/* Two pictures in one paragraph stand side by side, the first under an arch. */
+.page__body > p:has(> picture + picture) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    max-width: 48rem;
+}
+
+.page__body > p:has(> picture + picture) > picture:first-child img {
+    border-radius: var(--tresen-arch);
+}
+
+.nera-image__caption {
+    margin-top: 0.6rem;
+    color: var(--tresen-muted);
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+/* --- Cards: arches ------------------------------------------------------------ */
+
+.cards__title {
+    margin-bottom: 1.75rem;
+    text-align: center;
+}
+
+.cards {
+    display: grid;
+    padding-left: var(--tresen-gutter);
+    list-style: none;
+}
+
+.site-main > .cards {
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: var(--tresen-space);
+    max-width: calc(var(--tresen-width) - 2 * var(--tresen-gutter));
+    margin-top: calc(var(--tresen-space) * 2);
+    margin-inline: var(--tresen-gutter);
+    padding: 0;
+}
+
+.cards__title + .cards {
+    margin-top: 0;
+}
+
+.card {
+    text-align: center;
+}
+
+/* meta.cards: an arch of surface each. */
+.cards:not(.cards--list) .card {
+    padding: 3.5rem 1.75rem 2rem;
+    border-radius: var(--tresen-arch);
+    background: var(--tresen-surface);
+}
+
+.card__title {
+    font-size: 1.8rem;
+}
+
+.card__link {
+    color: inherit;
+    text-decoration-thickness: 1px;
+}
+
+.card__image {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.card__text {
+    margin-top: 0.6rem;
+    color: var(--tresen-muted);
+}
+
+/* Child-page cards: three upright pictures under arches. */
+.site-main > .cards--list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: calc(var(--tresen-space) * 2);
+}
+
+.cards--list .card__image {
+    aspect-ratio: 3 / 4;
+    border-radius: var(--tresen-arch);
+}
+
+.cards--list .card__title {
+    margin-top: 1.1rem;
+}
+
+/* --- Stack group: the green board, full width -------------------------------- */
+
+.stack-group {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: calc(var(--tresen-space) * 2);
+    text-align: center;
+}
+
+.site-main > .stack-group {
+    max-width: none;
+    margin-top: calc(var(--tresen-space) * 4);
+    padding: calc(var(--tresen-space) * 3) max(var(--tresen-gutter), (100% - var(--tresen-width)) / 2 + var(--tresen-gutter));
+    background: var(--tresen-text);
+    color: var(--tresen-bg);
+}
+
+/* The fill writes the body before the title; the title reads first. */
+.stack-group__item {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+}
+
+.stack-group__body > * + * {
+    margin-top: 0.75rem;
+}
+
+.stack-group__body strong {
+    display: block;
+}
+
+.stack-group__title {
+    margin-bottom: 0.5rem;
+    font-family: var(--tresen-font-heading);
+    font-size: 1.6rem;
+    font-style: italic;
+}
+
+.stack-group :focus-visible {
+    outline-color: var(--tresen-bg);
+}
+
+/* --- Visit: address and opening hours, centred -------------------------------- */
+
+.visit {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: var(--tresen-space) calc(var(--tresen-space) * 3);
+    max-width: 52rem;
+    text-align: center;
+}
+
+.visit h2 {
+    margin-bottom: 0.75rem;
+    font-size: 1.7rem;
+}
+
+.address__line {
+    display: block;
+}
+
+.address__link {
+    color: inherit;
+}
+
+.opening-hours__row {
+    display: flex;
+    justify-content: space-between;
+    gap: 2rem;
+    padding-block: 0.35rem;
+}
+
+.visit .opening-hours__row,
+.site-footer .opening-hours__row {
+    justify-content: center;
+}
+
+.opening-hours__time {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+}
+
+.opening-hours__note {
+    margin-top: 0.75rem;
+    color: var(--tresen-muted);
+    font-size: 0.92rem;
+}
+
+/* --- Gallery ----------------------------------------------------------------- */
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: calc(var(--tresen-space) * 1.25) var(--tresen-space);
+}
+
+.gallery > * {
+    margin: 0;
+}
+
+.gallery > :not(figure),
+.gallery > figure:first-of-type {
+    grid-column: 1 / -1;
+}
+
+.gallery img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 0.75rem;
+    object-fit: cover;
+}
+
+.gallery > figure:first-of-type img {
+    aspect-ratio: 16 / 9;
+}
+
+.gallery > figure:nth-of-type(2) img {
+    border-radius: var(--tresen-arch);
+}
+
+/* --- Contact ----------------------------------------------------------------- */
+
+.contact {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: start;
+    gap: calc(var(--tresen-space) * 3);
+    margin-top: calc(var(--tresen-space) * 2);
+}
+
+.contact__aside h2 {
+    margin-bottom: 0.75rem;
+    font-size: 1.6rem;
+}
+
+.contact__aside h2:not(:first-child) {
+    margin-top: calc(var(--tresen-space) * 1.5);
+}
+
+.contact-form {
+    position: relative;
+    display: grid;
+    gap: 1.1rem;
+}
+
+.contact-form__label {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-weight: 600;
+}
+
+.contact-form__input {
+    width: 100%;
+    padding: 0.7rem 0.8rem;
+    border: 1px solid var(--tresen-border);
+    border-radius: 0.75rem;
+    background: var(--tresen-field);
+    color: inherit;
+    font: inherit;
+}
+
+.contact-form__input--textarea {
+    min-height: 9rem;
+    resize: vertical;
+}
+
+.contact-form__input--checkbox,
+.contact-form__input--radio {
+    width: 1.15rem;
+    height: 1.15rem;
+    margin: 0 0.6rem 0 0;
+    padding: 0;
+    accent-color: var(--tresen-accent);
+    vertical-align: -0.15rem;
+}
+
+.contact-form__label--checkbox,
+.contact-form__label--radio {
+    margin: 0;
+    font-weight: 400;
+}
+
+.contact-form__options {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.contact-form__input--error {
+    border-color: var(--tresen-focus);
+    box-shadow: 0 0 0 1px var(--tresen-focus);
+}
+
+.contact-form__status {
+    color: var(--tresen-focus);
+    font-weight: 600;
+}
+
+.contact-form__status:empty {
+    display: none;
+}
+
+.contact-form__intro,
+.contact-form__consent {
+    color: var(--tresen-muted);
+    font-size: 0.92rem;
+}
+
+.contact-form__submit {
+    justify-self: start;
+}
+
+/* --- Footer: bottle green ---------------------------------------------------- */
+
+.site-footer {
+    background: var(--tresen-text);
+    color: var(--tresen-bg);
+    text-align: center;
+}
+
+.site-footer__inner {
+    padding-block: calc(var(--tresen-space) * 2.5) var(--tresen-space);
+}
+
+.site-footer__cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: var(--tresen-space) calc(var(--tresen-space) * 3);
+}
+
+.site-footer__heading {
+    margin-bottom: 0.75rem;
+    font-size: 1.6rem;
+}
+
+.site-footer a {
+    color: inherit;
+}
+
+.site-footer :focus-visible {
+    outline-color: var(--tresen-bg);
+}
+
+.site-footer .opening-hours__note {
+    color: inherit;
+    opacity: 0.8;
+}
+
+.site-footer .social-media-links__list {
+    padding: 0;
+    list-style: none;
+}
+
+.site-footer .social-media-links__icon:empty {
+    display: none;
+}
+
+.site-footer__legal {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: calc(var(--tresen-space) * 2);
+    font-size: 0.92rem;
+}
+
+.site-footer__copy {
+    margin-top: 0.5rem;
+    font-size: 0.92rem;
+    opacity: 0.8;
+}
+
+/* --- Wide screens: the cards keep to the content width ---------------------- */
+
+@media (min-width: 74rem) {
+    .site-main > .cards {
+        margin-inline: auto;
+    }
+}
+
+/* --- Phones ------------------------------------------------------------------ */
+
+@media (max-width: 47.99em) {
+    .site-header__inner {
+        gap: 0.25rem 1rem;
+    }
+
+    .site-header__nav {
+        width: 100%;
+    }
+
+    .hero__title {
+        margin-top: -4rem;
+        padding: 3.25rem 1.5rem 0;
+        border-radius: 12rem 12rem 0 0 / 6rem 6rem 0 0;
+    }
+
+    /* The picture-less arch keeps its place under the header (D3); the
+       :has() rule above already outweighs this block's .hero__title. */
+    .hero__inner:has(> .hero__media:empty) .hero__title {
+        margin-top: var(--tresen-space);
+        padding-bottom: 1.25rem;
+    }
+
+    .facts {
+        grid-template-columns: 1fr 1fr;
+        row-gap: 1.25rem;
+    }
+
+    .facts__item:nth-child(odd) {
+        border-left: 0;
+    }
+
+    .site-main > .cards--list {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--tresen-space);
+    }
+
+    .page__body > section {
+        padding: 1.5rem 1.25rem 1rem;
+    }
+
+    .contact {
+        grid-template-columns: 1fr;
+        gap: calc(var(--tresen-space) * 2);
+    }
+
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .button,
+    .contact-form__submit,
+    .site-header__nav .nav__link {
+        transition: background-color 0.15s, color 0.15s;
+    }
 }
