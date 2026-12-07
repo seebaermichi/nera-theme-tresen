@@ -1,0 +1,52 @@
+{
+    "name": "@nera-static/theme-tresen",
+    "version": "1.0.0",
+    "description": "A Nera theme for cafés and restaurants: picture first, a headline on an arch, menu-card tables, Bodoni italics on blush.",
+    "type": "module",
+    "exports": {
+        "./package.json": "./package.json"
+    },
+    "scripts": {
+        "lint": "nera-stan",
+        "test": "vitest run",
+        "test:watch": "vitest",
+        "prepare": "husky"
+    },
+    "files": [
+        "views",
+        "assets",
+        "config",
+        "CHANGELOG.md"
+    ],
+    "keywords": [
+        "nera",
+        "nera-theme",
+        "static-site-generator"
+    ],
+    "author": "Michael Becker",
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/seebaermichi/nera-theme-tresen.git"
+    },
+    "bugs": {
+        "url": "https://github.com/seebaermichi/nera-theme-tresen/issues"
+    },
+    "homepage": "https://github.com/seebaermichi/nera-theme-tresen#readme",
+    "publishConfig": {
+        "access": "public"
+    },
+    "engines": {
+        "node": ">=22.12.0"
+    },
+    "nera": {
+        "generator": ">=4.15.0"
+    },
+    "devDependencies": {
+        "@nera-static/nera": "^1.30.0",
+        "@nera-static/stan": "^1.0.1",
+        "@nera-static/test-utils": "^1.0.0",
+        "husky": "^9.1.7",
+        "vitest": "^5.0.2"
+    }
+}

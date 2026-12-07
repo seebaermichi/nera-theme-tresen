@@ -1,0 +1,50 @@
+/* @nera-static/theme-tresen: the one stylesheet. Every --theme-* token is read with the
+   default of config/theme.yaml as its fallback. */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--theme-color-bg, #fff);
+    color: var(--theme-color-text, #1b1b1f);
+    font-family: var(--theme-font-body, system-ui, sans-serif);
+    line-height: 1.6;
+}
+
+a {
+    color: var(--theme-color-accent, #0b57d0);
+}
+
+.skip-link {
+    position: absolute;
+    left: -9999px;
+}
+
+.skip-link:focus {
+    position: static;
+}
+
+.site-header__inner,
+.site-main,
+.site-footer__inner {
+    max-width: 42rem;
+    margin: 0 auto;
+    padding: 1.5rem 1rem;
+}
+
+.site-header__inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: baseline;
+    justify-content: space-between;
+}
+
+.site-header__brand {
+    font-weight: 700;
+    text-decoration: none;
+}
