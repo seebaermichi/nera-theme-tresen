@@ -1,5 +1,23 @@
-/* @nera-static/theme-tresen: the one stylesheet. Every --theme-* token is read with the
-   default of config/theme.yaml as its fallback. */
+/* @nera-static/theme-tresen: the one stylesheet. Every --theme-* token is read once,
+   with the default of config/theme.yaml as its fallback, into a --tresen-* alias. */
+
+:root {
+    --tresen-bg: var(--theme-color-bg, #f6e8e1);
+    --tresen-surface: var(--theme-color-surface, #ecd2c7);
+    --tresen-text: var(--theme-color-text, #163a30);
+    --tresen-muted: var(--theme-color-muted, #476056);
+    --tresen-accent: var(--theme-color-accent, #96284a);
+    --tresen-accent-text: var(--theme-color-accent-text, #fff);
+    --tresen-border: var(--theme-color-border, #d6b3a5);
+    --tresen-focus: var(--theme-color-focus, #1d4fb0);
+    --tresen-font-body: var(--theme-font-body, 'Karla Variable', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif);
+    --tresen-font-heading: var(--theme-font-heading, 'Bodoni Moda Variable', Didot, 'Bodoni MT', Georgia, serif);
+    --tresen-font-mono: var(--theme-font-mono, ui-monospace, 'SF Mono', Menlo, Consolas, monospace);
+    --tresen-measure: var(--theme-size-measure, 36rem);
+    --tresen-width: var(--theme-size-width, 68rem);
+    --tresen-radius: var(--theme-size-radius, 999px);
+    --tresen-space: var(--theme-size-space, 1.5rem);
+}
 
 *,
 *::before,
@@ -7,21 +25,47 @@
     box-sizing: border-box;
 }
 
+html {
+    font-size: var(--theme-size-base, 1.0625rem);
+}
+
 body {
     margin: 0;
-    background: var(--theme-color-bg, #fff);
-    color: var(--theme-color-text, #1b1b1f);
-    font-family: var(--theme-font-body, system-ui, sans-serif);
+    background: var(--tresen-bg);
+    color: var(--tresen-text);
+    font-family: var(--tresen-font-body);
     line-height: 1.6;
 }
 
+h1,
+h2,
+h3 {
+    font-family: var(--tresen-font-heading);
+    font-style: italic;
+    font-weight: 500;
+}
+
 a {
-    color: var(--theme-color-accent, #0b57d0);
+    color: var(--tresen-accent);
+}
+
+:focus-visible {
+    outline: 3px solid var(--tresen-focus);
+    outline-offset: 2px;
+}
+
+code,
+pre {
+    font-family: var(--tresen-font-mono);
 }
 
 .skip-link {
     position: absolute;
     left: -9999px;
+    padding: 0.5rem 1rem;
+    background: var(--tresen-accent);
+    color: var(--tresen-accent-text);
+    border-radius: var(--tresen-radius);
 }
 
 .skip-link:focus {
@@ -31,9 +75,14 @@ a {
 .site-header__inner,
 .site-main,
 .site-footer__inner {
-    max-width: 42rem;
+    max-width: var(--tresen-width);
     margin: 0 auto;
-    padding: 1.5rem 1rem;
+    padding: var(--tresen-space) 1rem;
+}
+
+.site-main > * {
+    max-width: var(--tresen-measure);
+    margin-inline: auto;
 }
 
 .site-header__inner {
@@ -42,9 +91,15 @@ a {
     gap: 1rem;
     align-items: baseline;
     justify-content: space-between;
+    border-bottom: 1px solid var(--tresen-border);
 }
 
 .site-header__brand {
     font-weight: 700;
     text-decoration: none;
+}
+
+.site-footer {
+    background: var(--tresen-surface);
+    color: var(--tresen-muted);
 }

@@ -1,9 +1,27 @@
-# @nera-static/theme-tresen: every key the theme reads, with its default. A site overrides
-# any of them in its own config/theme.yaml; the rest keep these values.
+# nera-theme-tresen/config/theme.yaml — defaults (look "Tresen", §S20). A site overrides
+# any key in its own config/theme.yaml; the rest keep these values.
+label: Tresen
 tokens:
     color:
-        bg: '#fff'
-        text: '#1b1b1f'
-        accent: '#0b57d0'
+        bg: '#f6e8e1'
+        surface: '#ecd2c7'
+        text: '#163a30'
+        muted: '#476056'
+        accent: '#96284a'
+        accent_text: '#fff'
+        border: '#d6b3a5'
+        focus: '#1d4fb0'
     font:
-        body: 'system-ui, sans-serif'
+        body: "'Karla Variable', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif"
+        heading: "'Bodoni Moda Variable', Didot, 'Bodoni MT', Georgia, serif"
+        mono: "ui-monospace, 'SF Mono', Menlo, Consolas, monospace"
+    size:
+        base: '1.0625rem'
+        measure: '36rem'
+        width: '68rem'
+        radius: '999px'
+        space: '1.5rem'
+extra_css: []
+footer_links: []
+footer:
+    show_hours: true
