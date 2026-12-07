@@ -2,7 +2,7 @@
 // the tests read back from them.
 import fs from 'node:fs'
 import path from 'node:path'
-import { loadYaml, writeFiles } from '@nera-static/test-utils'
+import { listFiles, loadYaml, writeFiles } from '@nera-static/test-utils'
 import { appendYaml } from '@nera-static/test-utils/theme'
 
 export const ROOT = path.resolve(import.meta.dirname, '..')
@@ -31,6 +31,52 @@ export const EXTRA_CSS = [
     '/\n/example.org/n.css',
     'css/relative.css',
 ]
+
+// The address fields of `business` in config/app.yaml (§S3.1).
+const ADDRESS_FIELDS = ['street', 'postal_code', 'city', 'country', 'phone', 'email']
+
+// config/app.yaml without the `business` keys named, written back as JSON
+// (which is YAML).
+const withoutBusiness = (site, keys) => {
+    const file = path.join(site, 'config', 'app.yaml')
+    const app = loadYaml(file)
+    for (const key of keys) delete app.business[key]
+    fs.writeFileSync(file, `${JSON.stringify(app, null, 4)}\n`)
+}
+
+// Rewrite one file of the mirror through `change(text)`.
+const editFile = (file, change) => fs.writeFileSync(file, change(fs.readFileSync(file, 'utf-8')))
+
+// text.replace that throws when `pattern` matches nothing, so a variant
+// cannot silently build the fixture unchanged after the fixture moved on.
+const replaceOnce = (text, pattern, replacement) => {
+    if (!pattern.test(text)) {
+        throw new Error(`variants.js: ${pattern} matches nothing; the fixture changed under the variant.`)
+    }
+    return text.replace(pattern, replacement)
+}
+
+// Frontmatter lines added after the `slug:` line of an English page.
+const afterSlug = (site, page, lines) =>
+    editFile(path.join(site, 'pages', page), (text) => replaceOnce(text, /^(slug: .*\n)/m, `$1${lines.join('\n')}\n`))
+
+// The `facts:` lines of `pairs`, as afterSlug takes them.
+const factLines = (pairs) => ['facts:', ...pairs.flatMap(({ label, value }) => [`    - label: ${label}`, `      value: '${value}'`])]
+
+// What the `facts` variant writes (§S19.2): an entry without a value before
+// the home page's four pairs and a fifth complete pair after them; two pairs
+// on a default and on a gallery page; a list of incomplete entries and an
+// empty list.
+export const FACTS = {
+    incomplete: 'Founded',
+    fifth: { label: 'Terrace', value: 'April to October' },
+    default: [{ label: 'Served', value: 'Until noon' }, { label: 'Weekends', value: 'All day' }],
+    gallery: [{ label: 'Seats', value: '34' }, { label: 'Groups', value: 'Up to twelve' }],
+}
+
+// The stack files of each language and the stack_order the `reordered`
+// variant gives them: the fixture's order 1, 2, 3 reversed.
+export const STACK_FILES = ['b1.md', 'b2.md', 'b3.md']
 
 export const VARIANTS = {
     // The fixture as committed.
@@ -61,6 +107,52 @@ export const VARIANTS = {
             'theme/views/partials': null,
         })
     },
+    // No address and no contact details in `business`: the English home
+    // page's div.visit holds the opening hours only. The German home page
+    // loses `show_hours` and with it div.visit.
+    noaddress: (site) => {
+        withoutBusiness(site, ADDRESS_FIELDS)
+        editFile(path.join(site, 'pages', 'de', 'index.md'), (text) => replaceOnce(text, /^show_hours: true\n/m, ''))
+    },
+    // No opening hours in `business`: div.visit holds the address only.
+    nohours: (site) => withoutBusiness(site, ['hours', 'hours_note']),
+    // The English home page without `image`: the hero-media seam gets no
+    // picture, so div.hero__media stays empty (§S20: the arch still reads).
+    // The German home page keeps its picture, and no other picture moves.
+    nopicture: (site) => editFile(path.join(site, 'pages', 'index.md'), (text) =>
+        replaceOnce(replaceOnce(text, /^image: .*\n/m, ''), /^image_alt: .*\n/m, '')),
+    // facts edge cases (§S19.2), see FACTS: home keeps its four pairs,
+    // menu/breakfast.html and room.html show two, menu/lunch.html (only
+    // incomplete entries) and opening-hours.html (an empty list) render no dl.
+    facts: (site) => {
+        editFile(path.join(site, 'pages', 'index.md'), (text) => replaceOnce(
+            replaceOnce(text, /^facts:\n/m, `facts:\n    - label: ${FACTS.incomplete}\n`),
+            /^(\s+value: Welcome\n)/m,
+            `$1    - label: ${FACTS.fifth.label}\n      value: '${FACTS.fifth.value}'\n`,
+        ))
+        afterSlug(site, path.join('menu', 'breakfast.md'), factLines(FACTS.default))
+        afterSlug(site, 'room.md', factLines(FACTS.gallery))
+        afterSlug(site, path.join('menu', 'lunch.md'), ['facts:', '    - label: Since', "    - value: '2017'"])
+        afterSlug(site, 'opening-hours.md', ['facts: []'])
+    },
+    // The three stacks of each language with their stack_order reversed, so
+    // the order on the page follows stack_order, not the file names.
+    reordered: (site) => {
+        for (const dir of ['stacks', path.join('de', 'stacks')]) {
+            STACK_FILES.forEach((file, i) => editFile(
+                path.join(site, 'pages', dir, file),
+                (text) => replaceOnce(text, /^stack_order: \d+$/m, `stack_order: ${STACK_FILES.length - i}`),
+            ))
+        }
+    },
     // Subdirectory deploy.
     sub: (site) => appendYaml(site, 'app.yaml', `base_path: ${BASE_PATH}`),
+    // No `lang` in config/app.yaml and none in the English pages: their
+    // <html lang> falls back to `en`.
+    lang: (site) => {
+        editFile(path.join(site, 'config', 'app.yaml'), (text) => replaceOnce(text, /^lang: .*\n/m, ''))
+        for (const file of listFiles(path.join(site, 'pages'), ['.md'])) {
+            editFile(path.join(site, 'pages', file), (text) => text.replace(/^lang: en\n/m, ''))
+        }
+    },
 }
