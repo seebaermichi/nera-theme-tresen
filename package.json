@@ -1,6 +1,6 @@
 {
     "name": "@nera-static/theme-tresen",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "description": "A Nera theme for cafés and restaurants: picture first, a headline on an arch, menu-card tables, Bodoni italics on blush.",
     "type": "module",
     "exports": {

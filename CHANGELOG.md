@@ -2,6 +2,12 @@
 
 All notable changes to `@nera-static/theme-tresen` are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and the theme follows [semantic versioning](https://semver.org/) over its contract (see the README).
 
+## [1.0.2] - 2026-12-08
+
+### Changed
+
+-   README: a live-demo badge under the title and a "Live demo" line before the documentation link, both pointing to [nera.js.org/themes/business/tresen/](https://nera.js.org/themes/business/tresen/): the demo nera.js.org builds from `@nera-static/starter-business` with `--variant tresen`. No change to views, styles or tokens.
+
 ## [1.0.1] - 2026-12-07
 
 ### Fixed

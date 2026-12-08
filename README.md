@@ -3,7 +3,11 @@
 [![Test](https://github.com/seebaermichi/nera-theme-tresen/actions/workflows/test.yml/badge.svg)](https://github.com/seebaermichi/nera-theme-tresen/actions/workflows/test.yml)
 [![npm version](https://img.shields.io/npm/v/@nera-static/theme-tresen)](https://www.npmjs.com/package/@nera-static/theme-tresen)
 
+[![Live demo: Tresen](https://img.shields.io/badge/%E2%96%B6%20Live%20demo-Tresen-d97706?style=for-the-badge)](https://nera.js.org/themes/business/tresen/)
+
 A theme for the [Nera](https://github.com/seebaermichi/nera) static site generator, made for cafés and restaurants. A front page with a hero picture, key figures, the menu sections, the week's board, address and opening hours; menu pages built from Markdown tables, a contact page with the form, a photo page, legal pages. It is presentation only — Pug views, one stylesheet, two self-hosted webfonts and a `config/theme.yaml` of design tokens — and takes the whole contract of [`@nera-static/theme-business`](https://www.npmjs.com/package/@nera-static/theme-business), so a site switches between the two by changing `theme:` alone.
+
+🔗 **Live demo:** [nera.js.org/themes/business/tresen/](https://nera.js.org/themes/business/tresen/)
 
 📖 **Documentation:** [nera.js.org](https://nera.js.org)
 
