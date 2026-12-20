@@ -36,4 +36,3 @@ plans/
 # nera-theme-tresen-specific
 # what a `nera build` of the fixture in place writes (the tests build in a temp copy)
 test/site/public/
-.claude/.work-issue-active
