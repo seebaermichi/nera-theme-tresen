@@ -57,7 +57,7 @@
         "@nera-static/plugin-social-media-links": "^3.0.0",
         "@nera-static/plugin-stacks": "^2.5.0",
         "@nera-static/stan": "^1.4.0",
-        "@nera-static/test-utils": "^1.1.1",
+        "@nera-static/test-utils": "^1.4.0",
         "husky": "^9.1.7",
         "vitest": "^5.1.2"
     },

@@ -3,7 +3,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { listFiles, loadYaml, writeFiles } from '@nera-static/test-utils'
-import { appendYaml } from '@nera-static/test-utils/theme'
+import { afterSlug, appendYaml, editFile, replaceOnce, withoutBusiness } from '@nera-static/test-utils/theme'
 
 export const ROOT = path.resolve(import.meta.dirname, '..')
 export const SITE = path.join(ROOT, 'test', 'site')
@@ -34,31 +34,6 @@ export const EXTRA_CSS = [
 
 // The address fields of `business` in config/app.yaml (§S3.1).
 const ADDRESS_FIELDS = ['street', 'postal_code', 'city', 'country', 'phone', 'email']
-
-// config/app.yaml without the `business` keys named, written back as JSON
-// (which is YAML).
-const withoutBusiness = (site, keys) => {
-    const file = path.join(site, 'config', 'app.yaml')
-    const app = loadYaml(file)
-    for (const key of keys) delete app.business[key]
-    fs.writeFileSync(file, `${JSON.stringify(app, null, 4)}\n`)
-}
-
-// Rewrite one file of the mirror through `change(text)`.
-const editFile = (file, change) => fs.writeFileSync(file, change(fs.readFileSync(file, 'utf-8')))
-
-// text.replace that throws when `pattern` matches nothing, so a variant
-// cannot silently build the fixture unchanged after the fixture moved on.
-const replaceOnce = (text, pattern, replacement) => {
-    if (!pattern.test(text)) {
-        throw new Error(`variants.js: ${pattern} matches nothing; the fixture changed under the variant.`)
-    }
-    return text.replace(pattern, replacement)
-}
-
-// Frontmatter lines added after the `slug:` line of an English page.
-const afterSlug = (site, page, lines) =>
-    editFile(path.join(site, 'pages', page), (text) => replaceOnce(text, /^(slug: .*\n)/m, `$1${lines.join('\n')}\n`))
 
 // The `facts:` lines of `pairs`, as afterSlug takes them.
 const factLines = (pairs) => ['facts:', ...pairs.flatMap(({ label, value }) => [`    - label: ${label}`, `      value: '${value}'`])]
