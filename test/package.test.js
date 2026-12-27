@@ -8,9 +8,9 @@ import { tempDir } from '@nera-static/test-utils'
 const ROOT = path.resolve(import.meta.dirname, '..')
 const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf-8'))
 
-// §S19.1: the four optional peers of theme-business (3.0.0), at its floors.
+// §S19.1: the four optional peers of theme-business (3.1.0), at its floors.
 const PEERS = {
-    '@nera-static/plugin-contact-form': '^2.0.0',
+    '@nera-static/plugin-contact-form': '^2.1.0',
     '@nera-static/plugin-images': '^1.0.2',
     '@nera-static/plugin-navigation': '^3.1.0',
     '@nera-static/plugin-social-media-links': '^3.0.0',

@@ -2,6 +2,12 @@
 
 All notable changes to `@nera-static/theme-tresen` are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and the theme follows [semantic versioning](https://semver.org/) over its contract (see the README).
 
+## [1.1.0] - 2026-12-27
+
+### Changed
+
+-   The peer range of the optional `@nera-static/plugin-contact-form` is `^2.1.0` (was `^2.0.0`), so the theme is tested with the version whose `subject_field` lets a form field supply the email's subject. No change to views, styles, classes or tokens. `npm update` moves the theme and the plugin together; to use `subject_field`, publish the form's template again with `npx nera-contact-form --force`.
+
 ## [1.0.2] - 2026-12-08
 
 ### Changed

@@ -136,7 +136,7 @@ export const PUBLIC_CLASSES = [...SHELL_CLASSES, ...BUSINESS_CLASSES]
 // The plugin classes the theme styles (§S3.5), at the peer floors.
 export const PLUGIN_CLASSES = {
     '@nera-static/plugin-contact-form': {
-        range: '^2.0.0',
+        range: '^2.1.0',
         classes: [
             'contact-form',
             'contact-form__intro',

@@ -5,7 +5,7 @@
     "type": "module",
     "description": "The acceptance site of @nera-static/theme-tresen (ROADMAP-themes §S7, §S22). The plugins (the theme's peers plus plugin-stacks and plugin-one-page, which the fixture alone uses) are listed here only so core discovers them; they are installed as devDependencies of the repo root.",
     "dependencies": {
-        "@nera-static/plugin-contact-form": "^2.0.0",
+        "@nera-static/plugin-contact-form": "^2.1.0",
         "@nera-static/plugin-images": "^1.0.2",
         "@nera-static/plugin-navigation": "^3.1.0",
         "@nera-static/plugin-one-page": "^3.1.0",
