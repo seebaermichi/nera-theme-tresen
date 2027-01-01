@@ -24,6 +24,10 @@ rules:
     legal-privacy-link: error
     legal-outdated-law: error
     seo-jsonld: error
+    link-broken: error
+    link-anchor: error
+    link-image: error
+    link-language: error
 legal:
     imprint:
         en: /imprint.html
