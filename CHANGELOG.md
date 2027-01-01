@@ -2,6 +2,12 @@
 
 All notable changes to `@nera-static/theme-tresen` are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and the theme follows [semantic versioning](https://semver.org/) over its contract (see the README).
 
+## [1.2.0] - 2027-01-01
+
+### Changed
+
+-   The peer range of the optional `@nera-static/plugin-images` is `^1.1.1` (was `^1.0.2`), the first version without `cheerio`, whose current release depends on a vulnerable `domutils`. It requires Node.js 22.12 or later, like the theme. No change to views, styles, classes or `config/theme.yaml`.
+
 ## [1.1.0] - 2026-12-27
 
 ### Changed
